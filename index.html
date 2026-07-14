@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinit Jhala — FCCA · AI tools for accounting practices</title>
+<meta name="description" content="FCCA accountant building AI-native tools for UK accounting practices — an advisory platform, bookkeeping, VAT and Making Tax Digital, practice management and back-office automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;450;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B2942;
+    --ink-soft:#3A5771;
+    --cerulean:#0077B6;
+    --sky:#48B0E0;
+    --paper:#F5F8FB;
+    --card:#FFFFFF;
+    --rule:#D7E3EE;
+    --amber:#C8791A;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --body:'Inter',system-ui,-apple-system,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--body);color:var(--ink);background:var(--paper);
+    line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1080px,92vw);margin-inline:auto}
+  html,body{overflow-x:hidden}
+  section{scroll-margin-top:74px}
+  #contact,#top{scroll-margin-top:74px}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cerulean)}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+  /* top bar */
+  header.bar{position:sticky;top:0;z-index:50;background:rgba(245,248,251,.86);backdrop-filter:saturate(150%) blur(8px);border-bottom:1px solid var(--rule)}
+  .bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:-.01em}
+  .brand span{color:var(--cerulean)}
+  nav.top a{font-size:.86rem;color:var(--ink-soft);margin-left:1.5rem;padding-bottom:2px;border-bottom:1.5px solid transparent;transition:.15s}
+  nav.top a:hover{color:var(--ink);border-color:var(--cerulean)}
+  nav.top a.cta{color:var(--cerulean);font-weight:600;border:1.5px solid var(--cerulean);border-radius:999px;padding:.32rem .9rem}
+  nav.top a.cta:hover{background:var(--cerulean);color:#fff}
+  .nav-toggle{display:none;background:none;border:0;cursor:pointer;width:42px;height:42px;flex-direction:column;justify-content:center;gap:5px;padding:9px;margin-right:-9px}
+  .nav-toggle span{display:block;height:2px;width:100%;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  @media(max-width:680px){
+    .nav-toggle{display:flex}
+    nav.top{position:absolute;top:60px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:.35rem 0 .8rem;background:var(--paper);border-bottom:1px solid var(--rule);box-shadow:0 16px 30px -22px rgba(11,41,66,.5);display:none}
+    nav.top.open{display:flex}
+    nav.top a{margin:0;padding:.9rem 6vw;font-size:1.02rem;border-bottom:none}
+    nav.top a:hover{border-color:transparent;color:var(--cerulean)}
+    nav.top a.cta{margin:.6rem 6vw 0;text-align:center;border-radius:10px;padding:.9rem 1rem}
+  }
+  @media(min-width:821px) and (max-width:980px){
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .principles{grid-template-columns:repeat(2,1fr)}
+    .stack{grid-template-columns:repeat(2,1fr)}
+  }
+
+  /* hero */
+  .hero{padding:clamp(3.2rem,8vw,6rem) 0 clamp(2.4rem,5vw,3.6rem)}
+  .hero .grid{display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(2rem,4vw,3.4rem);align-items:end}
+  @media(max-width:820px){.hero .grid{grid-template-columns:1fr}}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(2.15rem,5.4vw,3.4rem);line-height:1.04;letter-spacing:-.025em;margin:.9rem 0 1.1rem}
+  h1 em{font-style:normal;color:var(--cerulean)}
+  .lede{font-size:clamp(1rem,2vw,1.12rem);color:var(--ink-soft);max-width:38ch}
+  .actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.7rem}
+  .btn{font-weight:600;font-size:.92rem;border-radius:999px;padding:.68rem 1.3rem;border:1.5px solid var(--cerulean);transition:.15s;display:inline-flex;align-items:center;gap:.5rem}
+  .btn.primary{background:var(--cerulean);color:#fff}
+  .btn.primary:hover{background:#00618f;border-color:#00618f}
+  .btn.ghost{color:var(--cerulean)}
+  .btn.ghost:hover{background:#EAF3F9}
+
+  /* story */
+  .story{max-width:64ch}
+  .story .eyebrow{margin-bottom:1rem}
+  .story-lead{font-family:var(--display);font-weight:500;font-size:clamp(1.25rem,3vw,1.7rem);line-height:1.3;letter-spacing:-.01em;color:var(--ink);margin-bottom:1.2rem}
+  .story-body{font-size:1.02rem;color:var(--ink-soft);margin-bottom:1rem;max-width:60ch}
+  .story-body:last-child{margin-bottom:0}
+  .story-body b{color:var(--ink);font-weight:600}
+
+  /* statement panel */
+  .statement{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.3rem 1.4rem 1.1rem;box-shadow:0 1px 0 rgba(11,41,66,.03),0 18px 40px -28px rgba(11,41,66,.25)}
+  .statement .head{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:.7rem;border-bottom:1.5px solid var(--ink)}
+  .statement .head b{font-family:var(--display);font-size:.98rem;letter-spacing:-.01em}
+  .statement .head .num{font-size:.72rem;color:var(--ink-soft)}
+  .line{display:flex;justify-content:space-between;align-items:baseline;padding:.52rem 0;border-bottom:1px solid var(--rule);gap:1rem}
+  .line:last-child{border-bottom:none}
+  .line .k{font-size:.86rem;color:var(--ink-soft)}
+  .line .v{font-size:1.02rem;font-weight:500;text-align:right;white-space:nowrap}
+  .line .v small{font-size:.72rem;color:var(--ink-soft);font-family:var(--body)}
+  .line .v.tag{font-family:var(--mono);font-size:.72rem;color:var(--cerulean);text-transform:uppercase;letter-spacing:.08em}
+
+  /* section frame */
+  section{padding:clamp(2.6rem,6vw,4.4rem) 0;border-top:1px solid var(--rule)}
+  .sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:1.4rem}
+  .sec-head h2{font-family:var(--display);font-weight:600;letter-spacing:-.02em;font-size:clamp(1.4rem,3vw,1.95rem)}
+  .sec-head .rule{flex:1;height:1px;background:var(--rule)}
+  .sec-lead{font-size:1rem;color:var(--ink-soft);max-width:60ch;margin-bottom:1.9rem}
+
+  /* services */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+  @media(max-width:820px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.3rem 1.3rem 1.4rem;transition:.18s}
+  .card:hover{border-color:var(--sky);transform:translateY(-2px)}
+  .card .tag{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cerulean)}
+  .card h3{font-family:var(--display);font-weight:600;font-size:1.12rem;margin:.5rem 0 .5rem;letter-spacing:-.01em}
+  .card p{font-size:.93rem;color:var(--ink-soft)}
+
+  /* feature (advisory platform) */
+  .feature{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.8rem,4vw,3rem);align-items:start}
+  @media(max-width:820px){.feature{grid-template-columns:1fr}}
+  .feature .body p{color:var(--ink-soft);margin-bottom:1rem;font-size:1rem}
+  .feature .body .note{font-size:.9rem;color:var(--ink);background:#EAF3F9;border-left:2px solid var(--cerulean);padding:.7rem .9rem;border-radius:0 8px 8px 0}
+  .steps{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.1rem 0 1.3rem}
+  .steps span{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:.3rem .7rem}
+
+  /* build log */
+  .ledger{background:var(--card);border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+  .row{display:grid;grid-template-columns:190px 1fr auto;gap:1.2rem;align-items:center;padding:1.05rem 1.4rem;border-bottom:1px solid var(--rule)}
+  .row:last-child{border-bottom:none}
+  .row:hover{background:#F1F7FC}
+  .row .name{font-family:var(--display);font-weight:600;font-size:1.02rem;letter-spacing:-.01em}
+  .row .name a{color:var(--cerulean)}
+  .row .name a:hover{text-decoration:underline}
+  .row .desc{font-size:.92rem;color:var(--ink-soft)}
+  .row .status{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px;white-space:nowrap}
+  .status.live{color:#0A7A4B;background:#E4F4EC}
+  .status.wip{color:var(--amber);background:#FAF0E1}
+  .status.sched{color:var(--cerulean);background:#E7F2F9}
+  @media(max-width:720px){.row{grid-template-columns:1fr;gap:.35rem;padding:1.1rem 1.2rem}.row .status{justify-self:start;margin-top:.2rem}}
+
+  /* principles */
+  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+  @media(max-width:820px){.principles{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.principles{grid-template-columns:1fr}}
+  .pr{border-left:2px solid var(--cerulean);padding:.2rem 0 .2rem 1rem}
+  .pr b{font-family:var(--display);font-weight:600;font-size:1.02rem;display:block;margin-bottom:.25rem}
+  .pr span{font-size:.9rem;color:var(--ink-soft)}
+
+  /* stack */
+  .stack{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+  @media(max-width:820px){.stack{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.stack{grid-template-columns:1fr}}
+  .stk{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:1rem 1.1rem}
+  .stk .n{font-family:var(--mono);font-size:.82rem;color:var(--cerulean);letter-spacing:.01em;margin-bottom:.35rem}
+  .stk p{font-size:.88rem;color:var(--ink-soft)}
+
+  .kv{display:flex;flex-direction:column}
+  .kv .item{padding:.6rem 0;border-bottom:1px dashed var(--rule)}
+  .kv .item:last-child{border-bottom:none}
+  .kv .t{font-family:var(--mono);font-size:.72rem;color:var(--cerulean);text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:.2rem}
+  .kv .d{font-size:.92rem;color:var(--ink-soft)}
+
+  /* about + contact */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.6rem,4vw,3rem);align-items:start}
+  @media(max-width:760px){.about{grid-template-columns:1fr}}
+  .about p{color:var(--ink-soft);margin-bottom:.9rem}
+  .contact-box{background:var(--ink);color:#EAF2F8;border-radius:14px;padding:clamp(1.6rem,4vw,2.4rem)}
+  .contact-box h2{font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,3vw,1.8rem);letter-spacing:-.02em;color:#fff;margin-bottom:.6rem}
+  .contact-box p{color:#B9CCDD;font-size:.96rem;margin-bottom:1.3rem}
+  .contact-box a.mail{display:inline-flex;align-items:center;gap:.55rem;background:var(--cerulean);color:#fff;font-weight:600;padding:.75rem 1.35rem;border-radius:999px;font-size:.95rem;transition:.15s}
+  .contact-box a.mail:hover{background:#3AA0DA}
+  .contact-box .phone-line{margin-top:1rem}
+  .contact-box a.phone{color:#EAF2F8;font-family:var(--mono);font-size:.98rem;letter-spacing:.02em;border-bottom:1px solid rgba(234,242,248,.4);padding-bottom:2px}
+  .contact-box a.phone:hover{color:#fff;border-color:#fff}
+  .contact-box .meta{font-family:var(--mono);font-size:.74rem;color:#7E9BB4;margin-top:1.3rem;letter-spacing:.04em}
+
+  footer{padding:2.2rem 0 2.8rem;border-top:1px solid var(--rule);color:var(--ink-soft);font-size:.82rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.card:hover,.row:hover{transform:none}}
+  :focus-visible{outline:2.5px solid var(--cerulean);outline-offset:3px;border-radius:4px}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Vinit Jhala<span>.</span></a>
+    <nav class="top" id="nav">
+      <a href="#building">Building</a>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#contact">Get in touch</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap grid">
+      <div class="reveal">
+        <p class="eyebrow">FCCA · Finnacc · practising since 2006</p>
+        <h1>Practice-grade AI tools, built by a <em>practising accountant</em>.</h1>
+        <p class="lede">I design and ship software for accounting practices — an advisory platform, bookkeeping, VAT and Making Tax Digital, practice management, and the back-office automation that runs quietly underneath. And I help other UK firms put AI to work without losing control of it.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn ghost" href="#work">See what I've built</a>
+        </div>
+      </div>
+
+      <div class="statement reveal" aria-label="Build summary">
+        <div class="head">
+          <b>The build, so far</b>
+          <span class="num">Period ended 14/07/2026</span>
+        </div>
+        <div class="line"><span class="k">Build period</span><span class="v num">52 <small>days</small></span></div>
+        <div class="line"><span class="k">Live products shipped</span><span class="v num">6</span></div>
+        <div class="line"><span class="k">Building now</span><span class="v tag">Advisory platform</span></div>
+        <div class="line"><span class="k">Daily automations</span><span class="v num">6</span></div>
+        <div class="line"><span class="k">Transactions processed</span><span class="v num">35,700+</span></div>
+        <div class="line"><span class="k">Auto-categorised</span><span class="v num">~73<small>%</small></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="wrap story">
+      <p class="eyebrow reveal">How this began · 23/05/2026</p>
+      <p class="story-lead reveal">I'm a chartered certified accountant, not a developer. I've run Finnacc since 2006, and for most of that time software was something I bought — never something I made.</p>
+      <p class="story-body reveal">That changed on 23 May 2026, when I sat down to learn how to build software with AI. The rule I set myself was simple: <b>solve a real problem in our practice first</b>, then see whether it could help other firms too. Fifty-two days later, everything below is the result.</p>
+      <p class="story-body reveal">I'm still very much learning. Plenty of what's here is early, there's far more in the pipeline than I've finished, and every tool keeps a person in the loop — I check the work before it goes anywhere near a client. None of it replaces judgement; it just clears the desk so there's more room for it.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>What I do</h2><span class="rule"></span></div>
+      <p class="sec-lead reveal">Three ways I help, all pointed at the same result: less time on routine work, more on advice that clients actually pay for.</p>
+      <div class="cards">
+        <div class="card reveal">
+          <span class="tag">For your clients</span>
+          <h3>Tools that do the work</h3>
+          <p>Bookkeeping, VAT and MTD, billing, practice management and client advice — built plain, affordable and quick, so the repetitive work looks after itself and the numbers come out clean and tax-ready.</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag">For your firm</span>
+          <h3>AI adoption, done safely</h3>
+          <p>I show you where AI genuinely saves hours in a practice — data entry, categorisation, first-draft reporting — and set it up with human checks that keep you compliant. No hype, no black boxes.</p>
+        </div>
+        <div class="card reveal">
+          <span class="tag">For a workflow</span>
+          <h3>Bespoke builds</h3>
+          <p>A tool for one specific job — rental accounts, CIS, car-dealer bookkeeping — specified with you in plain English, built fast, then handed over working and documented.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILDING NOW: ADVISORY PLATFORM -->
+  <section id="building">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Building now — an advisory platform for accountants</h2><span class="rule"></span></div>
+      <div class="feature">
+        <div class="body reveal">
+          <p>The idea is simple. Drop in a client's paperwork, workings and financial statements. The platform reads them, runs the analysis a good accountant would run, and hands back a full advisory pack — including the client letter — drafted and ready for you to review.</p>
+          <p>It turns a job that takes a careful half-day into a first draft in minutes, so the time you keep is spent on judgement and the conversation with the client, not on assembling the analysis.</p>
+          <div class="steps">
+            <span>1 · Drop in the records</span>
+            <span>2 · It reads and analyses</span>
+            <span>3 · You review and sign off</span>
+          </div>
+          <p class="note">Drafted, never sent. A human reviews and signs off before anything reaches a client — the same rule across everything I build.</p>
+        </div>
+
+        <div class="statement reveal" aria-label="What the platform produces">
+          <div class="head"><b>The advisory pack</b><span class="num">Drafted for review</span></div>
+          <div class="line"><span class="k">Variance analysis</span><span class="v tag">Figures</span></div>
+          <div class="line"><span class="k">Ratio analysis</span><span class="v tag">Figures</span></div>
+          <div class="line"><span class="k">Flow-diagram view</span><span class="v tag">Visual</span></div>
+          <div class="line"><span class="k">Tree-diagram view</span><span class="v tag">Visual</span></div>
+          <div class="line"><span class="k">What went well</span><span class="v tag">Notes</span></div>
+          <div class="line"><span class="k">What to watch</span><span class="v tag">Notes</span></div>
+          <div class="line"><span class="k">Pros and cons</span><span class="v tag">Notes</span></div>
+          <div class="line"><span class="k">Red flags</span><span class="v tag">Flags</span></div>
+          <div class="line"><span class="k">Client advisory letter</span><span class="v tag">Draft</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD LOG -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Build log</h2><span class="rule"></span></div>
+      <p class="sec-lead reveal">A family of tools, all currently in use and testing inside Finnacc — our practice is the proving ground before any of them go further. Built to be simpler and more affordable than the incumbents.</p>
+      <div class="ledger reveal">
+        <div class="row">
+          <div class="name"><a href="https://pracsflow.co.uk" target="_blank" rel="noopener">PracsFlow</a></div>
+          <div class="desc">Practice management — clients, companies, engagements, workflow boards and tasks. Installs and works on phone and tablet.</div>
+          <div class="status live">Live</div>
+        </div>
+        <div class="row">
+          <div class="name">MTD Works</div>
+          <div class="desc">Turns bank-statement PDFs into VAT and MTD ITSA figures, with gap detection and running-balance checks across merged statements.</div>
+          <div class="status live">Live</div>
+        </div>
+        <div class="row">
+          <div class="name"><a href="https://ecashbook.co.uk" target="_blank" rel="noopener">eCashbook</a></div>
+          <div class="desc">A simple cash book that keeps client records clean and ready for VAT and tax.</div>
+          <div class="status live">Live</div>
+        </div>
+        <div class="row">
+          <div class="name"><a href="https://billnext.co.uk" target="_blank" rel="noopener">BillNext</a></div>
+          <div class="desc">Fast, clutter-free client billing.</div>
+          <div class="status live">Live</div>
+        </div>
+        <div class="row">
+          <div class="name">Ledger</div>
+          <div class="desc">Trial balance, profit and loss, balance sheet, general ledger and VAT return from entered data.</div>
+          <div class="status live">Live</div>
+        </div>
+        <div class="row">
+          <div class="name"><a href="https://graspmagic.com" target="_blank" rel="noopener">Graspo</a></div>
+          <div class="desc">An AI study companion, first built for ACCA revision, with type, photo or voice capture.</div>
+          <div class="status live">Live</div>
+        </div>
+        <div class="row">
+          <div class="name">Advisory platform</div>
+          <div class="desc">Drop-in client records to a full drafted advisory pack — the analysis and the letter. See above.</div>
+          <div class="status wip">In progress</div>
+        </div>
+        <div class="row">
+          <div class="name">AVA</div>
+          <div class="desc">An in-house assistant that drafts VAT workings, rental accounts and advisory letters. Drafts only — a human always signs off.</div>
+          <div class="status wip">In progress</div>
+        </div>
+      </div>
+      <p class="sec-lead reveal" style="margin-top:1.2rem;margin-bottom:0">Also in the pipeline: a rental-accounts tool (per-owner splits, FHL grouping, Excel output), PropAccounts, WorkChat, and a used-car-dealer bookkeeping module.</p>
+    </div>
+  </section>
+
+  <!-- SKILLS, DATA & ENGINEERING -->
+  <section id="engineering">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Skills, data and AI engineering</h2><span class="rule"></span></div>
+      <p class="sec-lead reveal">The reusable parts underneath the products — the skills, the knowledge base and the bookkeeping data that make the tools accurate, not just quick.</p>
+      <div class="feature">
+        <div class="kv reveal">
+          <div class="item"><span class="t">Reusable skills</span><span class="d">Packaged, repeatable workings — VAT workings, SA105 rental accounts, bookkeeping &amp; accounts, and advisory letters.</span></div>
+          <div class="item"><span class="t">Knowledge base</span><span class="d">~300 practice scenarios across 10 themed libraries, plus a live tax-rates reference — the brain behind AVA.</span></div>
+          <div class="item"><span class="t">Prompt framework</span><span class="d">A four-part formula — identity, context, task, output — documented and reused across every build.</span></div>
+          <div class="item"><span class="t">Model selection</span><span class="d">Matching the right AI model to each job — light models for quick tasks, the strongest for heavy analysis.</span></div>
+          <div class="item"><span class="t">Agents</span><span class="d">Multi-step workflows orchestrated with human checkpoints (in progress).</span></div>
+          <div class="item"><span class="t">Design &amp; media</span><span class="d">UI and a reusable design system, plus interactive prototypes, slides and animations for practice use.</span></div>
+        </div>
+
+        <div class="statement reveal" aria-label="Data engineering">
+          <div class="head"><b>Data engineering</b><span class="num">Bookkeeping backbone</span></div>
+          <div class="line"><span class="k">Transaction corpus</span><span class="v num">35,711 <small>rows</small></span></div>
+          <div class="line"><span class="k">Merchant dictionary</span><span class="v num">86 <small>maps</small></span></div>
+          <div class="line"><span class="k">Chart of accounts</span><span class="v num">189 <small>nominals</small></span></div>
+          <div class="line"><span class="k">Double-entry engine</span><span class="v num">5,000+ <small>formulas</small></span></div>
+          <div class="line"><span class="k">Human gates</span><span class="v num">2</span></div>
+          <div class="line"><span class="k">Metro Bank run</span><span class="v num">1,765 · ~73<small>%</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMATION -->
+  <section id="automation">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>The practice runs on automations</h2><span class="rule"></span></div>
+      <p class="sec-lead reveal">A lot of the day-to-day admin runs on scheduled automations I built, connected to the practice's own email, files and calendar. They run on their own and leave me a draft to check, rather than a task to start.</p>
+      <div class="ledger reveal">
+        <div class="row">
+          <div class="name">Morning briefing</div>
+          <div class="desc">The day's priorities, pulled together and waiting first thing.</div>
+          <div class="status sched">Daily</div>
+        </div>
+        <div class="row">
+          <div class="name">Email intake</div>
+          <div class="desc">Overnight, client records are gathered from the inbox and drafted into shape, ready to review.</div>
+          <div class="status sched">Nightly</div>
+        </div>
+        <div class="row">
+          <div class="name">Inbox declutter</div>
+          <div class="desc">The noise cleared and the important surfaced, so the inbox stays workable.</div>
+          <div class="status sched">Daily</div>
+        </div>
+        <div class="row">
+          <div class="name">Post log &amp; AI news</div>
+          <div class="desc">A running log and a short digest, so I stay current without the scrolling.</div>
+          <div class="status sched">Daily</div>
+        </div>
+        <div class="row">
+          <div class="name">VAT folder builder</div>
+          <div class="desc">Detects each client's VAT stagger and creates the next-quarter folders and MTD summary template in Google Drive, without duplicating work.</div>
+          <div class="status sched">On demand</div>
+        </div>
+      </div>
+      <p class="sec-lead reveal" style="margin-top:1.4rem;margin-bottom:0">Connectors link these to Gmail, Google Drive and Google Calendar, so the tools work on real data instead of copy-paste — always with a human check before anything goes out.</p>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section id="approach">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>How I build</h2><span class="rule"></span></div>
+      <div class="principles">
+        <div class="pr reveal"><b>Fair pricing</b><span>Priced against the market, not above it.</span></div>
+        <div class="pr reveal"><b>Plain English</b><span>Outputs a non-financial director can read.</span></div>
+        <div class="pr reveal"><b>Human gate</b><span>AI drafts; a person reviews before anything is filed or sent.</span></div>
+        <div class="pr reveal"><b>Simple by default</b><span>Useful, not over-featured.</span></div>
+      </div>
+      <p class="sec-lead reveal" style="margin-top:1.4rem;margin-bottom:0">Client data is handled to a written information-security policy aligned to UK GDPR and the Data Protection Act 2018.</p>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head reveal"><h2>Built on</h2><span class="rule"></span></div>
+      <p class="sec-lead reveal">For the technically minded — the tools everything runs on, and how they fit together.</p>
+      <div class="stack">
+        <div class="stk reveal"><div class="n">Supabase</div><p>The database and login layer behind every app — hosted in the UK, so client data stays in the UK.</p></div>
+        <div class="stk reveal"><div class="n">Vercel</div><p>Hosting and deployment. Every code change goes live automatically, with no manual server work.</p></div>
+        <div class="stk reveal"><div class="n">GitHub / Git</div><p>Version control — every project's full history in one place, and the source I deploy from.</p></div>
+        <div class="stk reveal"><div class="n">CMD &amp; PowerShell</div><p>Windows command line and scripting — running Git, moving files and setting up each project.</p></div>
+        <div class="stk reveal"><div class="n">Next.js</div><p>The web framework the apps are built in, so they're fast and work the same on every device.</p></div>
+        <div class="stk reveal"><div class="n">AI build engine</div><p>I specify in plain English; it writes and edits the code, and I review every line before it ships.</p></div>
+        <div class="stk reveal"><div class="n">PWA</div><p>Progressive web apps, so the tools install and run like native apps on iPhone, iPad and Android.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT + CONTACT -->
+  <section id="about">
+    <div class="wrap about">
+      <div class="reveal">
+        <div class="sec-head"><h2>About</h2><span class="rule"></span></div>
+        <p>I'm Vinit Jhala, an FCCA-qualified accountant with nearly 20 years in UK practice. I run Finnacc, established in 2006, with offices in Edgware, Milton Keynes and Hoddesdon.</p>
+        <p>I build the software our practice runs on, then make it available to others. Deep tax knowledge — MTD ITSA, CIS, VAT, self assessment, corporation tax, FRS 102/105 — on one side, and AI that turns it into working tools on the other. The aim is a modern practice that runs leaner, and tools other firms can use to do the same.</p>
+      </div>
+      <div class="reveal" id="contact">
+        <div class="contact-box">
+          <h2>Let's talk</h2>
+          <p>Whether you're a firm curious about AI, or a business owner who wants the numbers made simple — start with an email or a call.</p>
+          <a class="mail" href="mailto:vinit@finnacc.com?subject=Enquiry%20via%20vinitjhala.com">vinit@finnacc.com</a>
+          <div class="phone-line"><a class="phone" href="tel:+447791884843">+44 7791 88 48 43</a></div>
+          <div class="meta">Finnacc · Edgware · Milton Keynes · Hoddesdon</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Vinit Jhala · FCCA</span>
+    <span class="num">Built with AI, checked by a human.</span>
+  </div>
+</footer>
+
+<script>
+  const tg=document.querySelector('.nav-toggle'),nv=document.getElementById('nav');
+  if(tg&&nv){
+    tg.addEventListener('click',()=>{const o=nv.classList.toggle('open');tg.setAttribute('aria-expanded',o?'true':'false');});
+    nv.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nv.classList.remove('open');tg.setAttribute('aria-expanded','false');}));
+  }
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
