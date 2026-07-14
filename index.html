@@ -138,7 +138,7 @@
   @media(max-width:720px){.row{grid-template-columns:1fr;gap:.35rem;padding:1.1rem 1.2rem}.row .status{justify-self:start;margin-top:.2rem}}
 
   /* principles */
-  .principles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+  .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.1rem}
   @media(max-width:820px){.principles{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:480px){.principles{grid-template-columns:1fr}}
   .pr{border-left:2px solid var(--cerulean);padding:.2rem 0 .2rem 1rem}
@@ -222,7 +222,7 @@
         <div class="line"><span class="k">Live products shipped</span><span class="v num">6</span></div>
         <div class="line"><span class="k">Building now</span><span class="v tag">Advisory platform</span></div>
         <div class="line"><span class="k">Daily automations</span><span class="v num">6</span></div>
-        <div class="line"><span class="k">Transactions processed</span><span class="v num">35,700+</span></div>
+        <div class="line"><span class="k">Transactions processed</span><span class="v num">37,500+</span></div>
         <div class="line"><span class="k">Auto-categorised</span><span class="v num">~73<small>%</small></span></div>
       </div>
     </div>
@@ -234,7 +234,7 @@
       <p class="eyebrow reveal">How this began · 23/05/2026</p>
       <p class="story-lead reveal">I'm a chartered certified accountant, not a developer. I've run Finnacc since 2006, and for most of that time software was something I bought — never something I made.</p>
       <p class="story-body reveal">That changed on 23 May 2026, when I sat down to learn how to build software with AI. The rule I set myself was simple: <b>solve a real problem in our practice first</b>, then see whether it could help other firms too. Fifty-two days later, everything below is the result.</p>
-      <p class="story-body reveal">I'm still very much learning. Plenty of what's here is early, there's far more in the pipeline than I've finished, and every tool keeps a person in the loop — I check the work before it goes anywhere near a client. None of it replaces judgement; it just clears the desk so there's more room for it.</p>
+      <p class="story-body reveal">I'm still very much learning. Plenty of what's here is early, there's far more in the pipeline than I've finished, and every tool keeps a person in the loop — I check the work before anything leaves my desk. None of it replaces judgement; it just clears the desk so there's more room for it.</p>
     </div>
   </section>
 
@@ -242,17 +242,17 @@
   <section id="services">
     <div class="wrap">
       <div class="sec-head reveal"><h2>What I do</h2><span class="rule"></span></div>
-      <p class="sec-lead reveal">Three ways I help, all pointed at the same result: less time on routine work, more on advice that clients actually pay for.</p>
+      <p class="sec-lead reveal">Three ways I help, all pointed at the same result: less time on routine work, more on advice that businesses actually pay for.</p>
       <div class="cards">
         <div class="card reveal">
-          <span class="tag">For your clients</span>
+          <span class="tag">For the books</span>
           <h3>Tools that do the work</h3>
-          <p>Bookkeeping, VAT and MTD, billing, practice management and client advice — built plain, affordable and quick, so the repetitive work looks after itself and the numbers come out clean and tax-ready.</p>
+          <p>Bookkeeping, VAT and MTD, billing, practice management and advisory work — built plain, affordable and quick, so the repetitive work looks after itself and the numbers come out clean and tax-ready.</p>
         </div>
         <div class="card reveal">
           <span class="tag">For your firm</span>
           <h3>AI adoption, done safely</h3>
-          <p>I show you where AI genuinely saves hours in a practice — data entry, categorisation, first-draft reporting — and set it up with human checks that keep you compliant. No hype, no black boxes.</p>
+          <p>I show you where AI genuinely saves hours in a practice — keying in figures, categorisation, first-draft reporting — and set it up with human checks that keep you compliant. No hype, no black boxes.</p>
         </div>
         <div class="card reveal">
           <span class="tag">For a workflow</span>
@@ -269,14 +269,14 @@
       <div class="sec-head reveal"><h2>Building now — an advisory platform for accountants</h2><span class="rule"></span></div>
       <div class="feature">
         <div class="body reveal">
-          <p>The idea is simple. Drop in a client's paperwork, workings and financial statements. The platform reads them, runs the analysis a good accountant would run, and hands back a full advisory pack — including the client letter — drafted and ready for you to review.</p>
-          <p>It turns a job that takes a careful half-day into a first draft in minutes, so the time you keep is spent on judgement and the conversation with the client, not on assembling the analysis.</p>
+          <p>The idea is simple. Drop in the paperwork, workings and financial statements. The platform reads them, runs the analysis a good accountant would run, and hands back a full advisory pack — including the letter — drafted and ready for you to review.</p>
+          <p>It turns a job that takes a careful half-day into a first draft in minutes, so the time you keep is spent on judgement and the conversation itself, not on assembling the analysis.</p>
           <div class="steps">
             <span>1 · Drop in the records</span>
             <span>2 · It reads and analyses</span>
             <span>3 · You review and sign off</span>
           </div>
-          <p class="note">Drafted, never sent. A human reviews and signs off before anything reaches a client — the same rule across everything I build.</p>
+          <p class="note">Drafted, never sent. A human reviews and signs off before anything goes out — the same rule across everything I build.</p>
         </div>
 
         <div class="statement reveal" aria-label="What the platform produces">
@@ -289,7 +289,7 @@
           <div class="line"><span class="k">What to watch</span><span class="v tag">Notes</span></div>
           <div class="line"><span class="k">Pros and cons</span><span class="v tag">Notes</span></div>
           <div class="line"><span class="k">Red flags</span><span class="v tag">Flags</span></div>
-          <div class="line"><span class="k">Client advisory letter</span><span class="v tag">Draft</span></div>
+          <div class="line"><span class="k">Advisory letter</span><span class="v tag">Draft</span></div>
         </div>
       </div>
     </div>
@@ -303,7 +303,7 @@
       <div class="ledger reveal">
         <div class="row">
           <div class="name"><a href="https://pracsflow.co.uk" target="_blank" rel="noopener">PracsFlow</a></div>
-          <div class="desc">Practice management — clients, companies, engagements, workflow boards and tasks. Installs and works on phone and tablet.</div>
+          <div class="desc">Practice management — contacts, companies, engagements, workflow boards and tasks. Installs and works on phone and tablet.</div>
           <div class="status live">Live</div>
         </div>
         <div class="row">
@@ -313,17 +313,17 @@
         </div>
         <div class="row">
           <div class="name"><a href="https://ecashbook.co.uk" target="_blank" rel="noopener">eCashbook</a></div>
-          <div class="desc">A simple cash book that keeps client records clean and ready for VAT and tax.</div>
+          <div class="desc">A simple cash book that keeps the books clean and ready for VAT and tax.</div>
           <div class="status live">Live</div>
         </div>
         <div class="row">
           <div class="name"><a href="https://billnext.co.uk" target="_blank" rel="noopener">BillNext</a></div>
-          <div class="desc">Fast, clutter-free client billing.</div>
+          <div class="desc">Fast, clutter-free billing.</div>
           <div class="status live">Live</div>
         </div>
         <div class="row">
           <div class="name">Ledger</div>
-          <div class="desc">Trial balance, profit and loss, balance sheet, general ledger and VAT return from entered data.</div>
+          <div class="desc">Trial balance, profit and loss, balance sheet, general ledger and VAT return from entered figures.</div>
           <div class="status live">Live</div>
         </div>
         <div class="row">
@@ -333,7 +333,7 @@
         </div>
         <div class="row">
           <div class="name">Advisory platform</div>
-          <div class="desc">Drop-in client records to a full drafted advisory pack — the analysis and the letter. See above.</div>
+          <div class="desc">Drop-in paperwork to a full drafted advisory pack — the analysis and the letter. See above.</div>
           <div class="status wip">In progress</div>
         </div>
         <div class="row">
@@ -346,11 +346,11 @@
     </div>
   </section>
 
-  <!-- SKILLS, DATA & ENGINEERING -->
+  <!-- SKILLS & ENGINEERING -->
   <section id="engineering">
     <div class="wrap">
-      <div class="sec-head reveal"><h2>Skills, data and AI engineering</h2><span class="rule"></span></div>
-      <p class="sec-lead reveal">The reusable parts underneath the products — the skills, the knowledge base and the bookkeeping data that make the tools accurate, not just quick.</p>
+      <div class="sec-head reveal"><h2>Skills and AI engineering</h2><span class="rule"></span></div>
+      <p class="sec-lead reveal">The reusable parts underneath the products — the skills, the knowledge base and the bookkeeping groundwork that make the tools accurate, not just quick.</p>
       <div class="feature">
         <div class="kv reveal">
           <div class="item"><span class="t">Reusable skills</span><span class="d">Packaged, repeatable workings — VAT workings, SA105 rental accounts, bookkeeping &amp; accounts, and advisory letters.</span></div>
@@ -361,9 +361,9 @@
           <div class="item"><span class="t">Design &amp; media</span><span class="d">UI and a reusable design system, plus interactive prototypes, slides and animations for practice use.</span></div>
         </div>
 
-        <div class="statement reveal" aria-label="Data engineering">
-          <div class="head"><b>Data engineering</b><span class="num">Bookkeeping backbone</span></div>
-          <div class="line"><span class="k">Transaction corpus</span><span class="v num">35,711 <small>rows</small></span></div>
+        <div class="statement reveal" aria-label="Bookkeeping engine">
+          <div class="head"><b>Bookkeeping engine</b><span class="num">Practice backbone</span></div>
+          <div class="line"><span class="k">Transaction corpus</span><span class="v num">37,500+ <small>rows</small></span></div>
           <div class="line"><span class="k">Merchant dictionary</span><span class="v num">86 <small>maps</small></span></div>
           <div class="line"><span class="k">Chart of accounts</span><span class="v num">189 <small>nominals</small></span></div>
           <div class="line"><span class="k">Double-entry engine</span><span class="v num">5,000+ <small>formulas</small></span></div>
@@ -387,7 +387,7 @@
         </div>
         <div class="row">
           <div class="name">Email intake</div>
-          <div class="desc">Overnight, client records are gathered from the inbox and drafted into shape, ready to review.</div>
+          <div class="desc">Overnight, incoming records are gathered from the inbox and drafted into shape, ready to review.</div>
           <div class="status sched">Nightly</div>
         </div>
         <div class="row">
@@ -402,11 +402,11 @@
         </div>
         <div class="row">
           <div class="name">VAT folder builder</div>
-          <div class="desc">Detects each client's VAT stagger and creates the next-quarter folders and MTD summary template in Google Drive, without duplicating work.</div>
+          <div class="desc">Detects the correct VAT stagger and creates the next-quarter folders and MTD summary template in Google Drive, without duplicating work.</div>
           <div class="status sched">On demand</div>
         </div>
       </div>
-      <p class="sec-lead reveal" style="margin-top:1.4rem;margin-bottom:0">Connectors link these to Gmail, Google Drive and Google Calendar, so the tools work on real data instead of copy-paste — always with a human check before anything goes out.</p>
+      <p class="sec-lead reveal" style="margin-top:1.4rem;margin-bottom:0">Connectors link these to Gmail, Google Drive and Google Calendar, so the tools work on live records instead of copy-paste — always with a human check before anything goes out.</p>
     </div>
   </section>
 
@@ -419,8 +419,8 @@
         <div class="pr reveal"><b>Plain English</b><span>Outputs a non-financial director can read.</span></div>
         <div class="pr reveal"><b>Human gate</b><span>AI drafts; a person reviews before anything is filed or sent.</span></div>
         <div class="pr reveal"><b>Simple by default</b><span>Useful, not over-featured.</span></div>
+        <div class="pr reveal"><b>Security first</b><span>Built to a written information-security policy, aligned with UK GDPR.</span></div>
       </div>
-      <p class="sec-lead reveal" style="margin-top:1.4rem;margin-bottom:0">Client data is handled to a written information-security policy aligned to UK GDPR and the Data Protection Act 2018.</p>
     </div>
   </section>
 
@@ -430,7 +430,7 @@
       <div class="sec-head reveal"><h2>Built on</h2><span class="rule"></span></div>
       <p class="sec-lead reveal">For the technically minded — the tools everything runs on, and how they fit together.</p>
       <div class="stack">
-        <div class="stk reveal"><div class="n">Supabase</div><p>The database and login layer behind every app — hosted in the UK, so client data stays in the UK.</p></div>
+        <div class="stk reveal"><div class="n">Supabase</div><p>The storage and login layer behind every app — hosted in the UK.</p></div>
         <div class="stk reveal"><div class="n">Vercel</div><p>Hosting and deployment. Every code change goes live automatically, with no manual server work.</p></div>
         <div class="stk reveal"><div class="n">GitHub / Git</div><p>Version control — every project's full history in one place, and the source I deploy from.</p></div>
         <div class="stk reveal"><div class="n">CMD &amp; PowerShell</div><p>Windows command line and scripting — running Git, moving files and setting up each project.</p></div>
@@ -448,6 +448,7 @@
         <div class="sec-head"><h2>About</h2><span class="rule"></span></div>
         <p>I'm Vinit Jhala, an FCCA-qualified accountant with nearly 20 years in UK practice. I run Finnacc, established in 2006, with offices in Edgware, Milton Keynes and Hoddesdon.</p>
         <p>I build the software our practice runs on, then make it available to others. Deep tax knowledge — MTD ITSA, CIS, VAT, self assessment, corporation tax, FRS 102/105 — on one side, and AI that turns it into working tools on the other. The aim is a modern practice that runs leaner, and tools other firms can use to do the same.</p>
+        <p>The software is built through Techrubix, our technology company, which I run with a co-founder. It's the vehicle for turning tools proven inside the practice into products other firms can use.</p>
       </div>
       <div class="reveal" id="contact">
         <div class="contact-box">
@@ -465,7 +466,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Vinit Jhala · FCCA</span>
+    <span>© 2026 Vinit Jhala · FCCA · Techrubix Ltd</span>
     <span class="num">Built with AI, checked by a human.</span>
   </div>
 </footer>
@@ -478,6 +479,32 @@
   }
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // count-up on statement figures
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateNum(el){
+    const finalHTML = el.innerHTML;
+    const m = el.textContent.match(/\d[\d,]*/);
+    if(!m) return;
+    const target = parseInt(m[0].replace(/,/g,''),10);
+    if(!isFinite(target) || target===0) return;
+    const dur = 1100, t0 = performance.now();
+    function frame(now){
+      const p = Math.min((now - t0)/dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = Math.round(target * eased).toLocaleString('en-GB');
+      el.innerHTML = finalHTML.replace(/\d[\d,]*/, val);
+      if(p < 1){ requestAnimationFrame(frame); } else { el.innerHTML = finalHTML; }
+    }
+    requestAnimationFrame(frame);
+  }
+  const stObs = new IntersectionObserver((es)=>{es.forEach(e=>{
+    if(e.isIntersecting){
+      if(!reduceMotion){ e.target.querySelectorAll('.v.num').forEach(animateNum); }
+      stObs.unobserve(e.target);
+    }
+  })},{threshold:.35});
+  document.querySelectorAll('.statement').forEach(s=>stObs.observe(s));
 </script>
 </body>
 </html>
