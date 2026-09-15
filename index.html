@@ -139,6 +139,7 @@
 
   /* principles */
   .principles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.1rem}
+  .outputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
   @media(max-width:820px){.principles{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:480px){.principles{grid-template-columns:1fr}}
   .pr{border-left:2px solid var(--cerulean);padding:.2rem 0 .2rem 1rem}
@@ -190,7 +191,6 @@
     <nav class="top" id="nav">
       <a href="#building">Building</a>
       <a href="#work">Work</a>
-      <a href="#stack">Stack</a>
       <a href="#about">About</a>
       <a class="cta" href="#contact">Get in touch</a>
     </nav>
@@ -216,12 +216,12 @@
       <div class="statement reveal" aria-label="Build summary">
         <div class="head">
           <b>The build, so far</b>
-          <span class="num">Period ended 14/07/2026</span>
+          <span class="num">Period ended 15/09/2026</span>
         </div>
-        <div class="line"><span class="k">Build period</span><span class="v num">52 <small>days</small></span></div>
-        <div class="line"><span class="k">Live products shipped</span><span class="v num">6</span></div>
-        <div class="line"><span class="k">Building now</span><span class="v tag">Advisory platform</span></div>
-        <div class="line"><span class="k">Daily automations</span><span class="v num">6</span></div>
+        <div class="line"><span class="k">Build period</span><span class="v num">115 <small>days</small></span></div>
+        <div class="line"><span class="k">Live products shipped</span><span class="v num">7</span></div>
+        <div class="line"><span class="k">Building now</span><span class="v tag">cisinvo · AVA</span></div>
+        <div class="line"><span class="k">Automations running</span><span class="v num">7</span></div>
         <div class="line"><span class="k">Transactions processed</span><span class="v num">37,500+</span></div>
         <div class="line"><span class="k">Auto-categorised</span><span class="v num">~73<small>%</small></span></div>
       </div>
@@ -233,7 +233,7 @@
     <div class="wrap story">
       <p class="eyebrow reveal">How this began · 23/05/2026</p>
       <p class="story-lead reveal">I'm a chartered certified accountant, not a developer. I've run Finnacc since 2006, and for most of that time software was something I bought — never something I made.</p>
-      <p class="story-body reveal">That changed on 23 May 2026, when I sat down to learn how to build software with AI. The rule I set myself was simple: <b>solve a real problem in our practice first</b>, then see whether it could help other firms too. Fifty-two days later, everything below is the result.</p>
+      <p class="story-body reveal">That changed on 23 May 2026, when I sat down to learn how to build software with AI. The rule I set myself was simple: <b>solve a real problem in our practice first</b>, then see whether it could help other firms too. Nearly four months later, everything below is the result.</p>
       <p class="story-body reveal">I'm still very much learning. Plenty of what's here is early, there's far more in the pipeline than I've finished, and every tool keeps a person in the loop — I check the work before anything leaves my desk. None of it replaces judgement; it just clears the desk so there's more room for it.</p>
     </div>
   </section>
@@ -299,11 +299,16 @@
   <section id="work">
     <div class="wrap">
       <div class="sec-head reveal"><h2>Build log</h2><span class="rule"></span></div>
-      <p class="sec-lead reveal">A family of tools, all currently in use and testing inside Finnacc — our practice is the proving ground before any of them go further. Built to be simpler and more affordable than the incumbents.</p>
+      <p class="sec-lead reveal">A family of tools built for the practice, most already live — with more in progress. The accounting tools are in use and testing inside Finnacc, our proving ground, and built to be simpler and more affordable than the incumbents.</p>
       <div class="ledger reveal">
         <div class="row">
           <div class="name"><a href="https://pracsflow.co.uk" target="_blank" rel="noopener">PracsFlow</a></div>
-          <div class="desc">Practice management — contacts, companies, engagements, workflow boards and tasks. Installs and works on phone and tablet.</div>
+          <div class="desc">Practice management — contacts and companies feeding work boards for self assessment, MTD, VAT, CIS, confirmation statements, accounts and corporation tax, with Companies House lookup built in. Installs and works on phone and tablet.</div>
+          <div class="status live">Live</div>
+        </div>
+        <div class="row">
+          <div class="name"><a href="https://accyfi.com" target="_blank" rel="noopener">Accyfi</a></div>
+          <div class="desc">Finishes a bookkeeping workbook into journals, a final trial balance, P&amp;L, balance sheet and management accounts.</div>
           <div class="status live">Live</div>
         </div>
         <div class="row">
@@ -332,44 +337,39 @@
           <div class="status live">Live</div>
         </div>
         <div class="row">
-          <div class="name">Advisory platform</div>
-          <div class="desc">Drop-in paperwork to a full drafted advisory pack — the analysis and the letter. See above.</div>
+          <div class="name">cisinvo</div>
+          <div class="desc">CIS for construction businesses — subcontractor deductions and CIS suffered by tax month, with summaries and exports, plus quotes and invoices raised on a phone and sent by WhatsApp or email.</div>
+          <div class="status wip">In progress</div>
+        </div>
+        <div class="row">
+          <div class="name">Reviewly</div>
+          <div class="desc">Analytical review — turns a set of accounts into a plain-English read on what's strong, what to watch and what to ask.</div>
           <div class="status wip">In progress</div>
         </div>
         <div class="row">
           <div class="name">AVA</div>
-          <div class="desc">An in-house assistant that drafts VAT workings, rental accounts and advisory letters. Drafts only — a human always signs off.</div>
+          <div class="desc">An in-house assistant for accountants. Drafts VAT, MTD quarterly, sole-trader, landlord and limited-company workings from the paperwork, chases what's missing, flags MTD deadlines a fortnight ahead, and sends a morning brief and evening report. Drafts only — a human always signs off.</div>
           <div class="status wip">In progress</div>
         </div>
       </div>
-      <p class="sec-lead reveal" style="margin-top:1.2rem;margin-bottom:0">Also in the pipeline: a rental-accounts tool (per-owner splits, FHL grouping, Excel output), PropAccounts, WorkChat, and a used-car-dealer bookkeeping module.</p>
+      <p class="sec-lead reveal" style="margin-top:1.2rem;margin-bottom:0">Also building: an invoice-capture app, a simple timesheet app, a personal organiser, a personal finance app, a family fund tracker, a reading and success library, and a kids' market-stall game — plus PropAccounts, WorkChat, a rental-accounts tool and a used-car-dealer bookkeeping module. Also writing: a plain-English guide to using AI in an accounting practice.</p>
     </div>
   </section>
 
-  <!-- SKILLS & ENGINEERING -->
-  <section id="engineering">
+  <!-- PRODUCED -->
+  <section id="produced">
     <div class="wrap">
-      <div class="sec-head reveal"><h2>Skills and AI engineering</h2><span class="rule"></span></div>
-      <p class="sec-lead reveal">The reusable parts underneath the products — the skills, the knowledge base and the bookkeeping groundwork that make the tools accurate, not just quick.</p>
-      <div class="feature">
-        <div class="kv reveal">
-          <div class="item"><span class="t">Reusable skills</span><span class="d">Packaged, repeatable workings — VAT workings, SA105 rental accounts, bookkeeping &amp; accounts, and advisory letters.</span></div>
-          <div class="item"><span class="t">Knowledge base</span><span class="d">~300 practice scenarios across 10 themed libraries, plus a live tax-rates reference — the brain behind AVA.</span></div>
-          <div class="item"><span class="t">Prompt framework</span><span class="d">A four-part formula — identity, context, task, output — documented and reused across every build.</span></div>
-          <div class="item"><span class="t">Model selection</span><span class="d">Matching the right AI model to each job — light models for quick tasks, the strongest for heavy analysis.</span></div>
-          <div class="item"><span class="t">Agents</span><span class="d">Multi-step workflows orchestrated with human checkpoints (in progress).</span></div>
-          <div class="item"><span class="t">Design &amp; media</span><span class="d">UI and a reusable design system, plus interactive prototypes, slides and animations for practice use.</span></div>
-        </div>
-
-        <div class="statement reveal" aria-label="Bookkeeping engine">
-          <div class="head"><b>Bookkeeping engine</b><span class="num">Practice backbone</span></div>
-          <div class="line"><span class="k">Transaction corpus</span><span class="v num">37,500+ <small>rows</small></span></div>
-          <div class="line"><span class="k">Merchant dictionary</span><span class="v num">86 <small>maps</small></span></div>
-          <div class="line"><span class="k">Chart of accounts</span><span class="v num">189 <small>nominals</small></span></div>
-          <div class="line"><span class="k">Double-entry engine</span><span class="v num">5,000+ <small>formulas</small></span></div>
-          <div class="line"><span class="k">Human gates</span><span class="v num">2</span></div>
-          <div class="line"><span class="k">Metro Bank run</span><span class="v num">1,765 · ~73<small>%</small></span></div>
-        </div>
+      <div class="sec-head reveal"><h2>Work now produced end to end</h2><span class="rule"></span></div>
+      <p class="sec-lead reveal">Beyond the products, the practice now turns raw paperwork into finished workings across these jobs — each drafted in full, then checked by a person before it goes anywhere.</p>
+      <div class="outputs">
+        <div class="pr reveal"><b>VAT returns</b><span>Quarterly workings with a profit and loss alongside.</span></div>
+        <div class="pr reveal"><b>MTD quarterly updates</b><span>With a running year-to-date view and an estimated tax figure.</span></div>
+        <div class="pr reveal"><b>Sole-trader and landlord accounts</b><span>Year-end on the cash basis, with a tax estimate.</span></div>
+        <div class="pr reveal"><b>Limited-company workings</b><span>Journals, ledgers, trial balance, profit and loss and balance sheet.</span></div>
+        <div class="pr reveal"><b>Self-assessment computations</b><span>Rental, pensions, interest and dividends through the full band calculation.</span></div>
+        <div class="pr reveal"><b>Payroll input schedules</b><span>Hours priced at holiday-inclusive rates, checked against minimum wage.</span></div>
+        <div class="pr reveal"><b>Sector accounts</b><span>Convenience stores and newsagents first; dentists and solicitors next.</span></div>
+        <div class="pr reveal"><b>Advisory letters</b><span>What went well, what to watch and the red flags, ready to review.</span></div>
       </div>
     </div>
   </section>
@@ -386,8 +386,18 @@
           <div class="status sched">Daily</div>
         </div>
         <div class="row">
+          <div class="name">Work-done digest</div>
+          <div class="desc">A running, numbered log of every job completed, refreshed every couple of hours.</div>
+          <div class="status sched">2-hourly</div>
+        </div>
+        <div class="row">
+          <div class="name">Evening report</div>
+          <div class="desc">A short wrap of what moved today and what's still outstanding.</div>
+          <div class="status sched">Daily</div>
+        </div>
+        <div class="row">
           <div class="name">Email intake</div>
-          <div class="desc">Overnight, incoming records are gathered from the inbox and drafted into shape, ready to review.</div>
+          <div class="desc">Overnight, incoming records are gathered from the inbox, sorted into the right job — VAT, MTD or year-end — and drafted through to a working pack, ready to review.</div>
           <div class="status sched">Nightly</div>
         </div>
         <div class="row">
@@ -420,23 +430,6 @@
         <div class="pr reveal"><b>Human gate</b><span>AI drafts; a person reviews before anything is filed or sent.</span></div>
         <div class="pr reveal"><b>Simple by default</b><span>Useful, not over-featured.</span></div>
         <div class="pr reveal"><b>Security first</b><span>Built to a written information-security policy, aligned with UK GDPR.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STACK -->
-  <section id="stack">
-    <div class="wrap">
-      <div class="sec-head reveal"><h2>Built on</h2><span class="rule"></span></div>
-      <p class="sec-lead reveal">For the technically minded — the tools everything runs on, and how they fit together.</p>
-      <div class="stack">
-        <div class="stk reveal"><div class="n">Supabase</div><p>The storage and login layer behind every app — hosted in the UK.</p></div>
-        <div class="stk reveal"><div class="n">Vercel</div><p>Hosting and deployment. Every code change goes live automatically, with no manual server work.</p></div>
-        <div class="stk reveal"><div class="n">GitHub / Git</div><p>Version control — every project's full history in one place, and the source I deploy from.</p></div>
-        <div class="stk reveal"><div class="n">CMD &amp; PowerShell</div><p>Windows command line and scripting — running Git, moving files and setting up each project.</p></div>
-        <div class="stk reveal"><div class="n">Next.js</div><p>The web framework the apps are built in, so they're fast and work the same on every device.</p></div>
-        <div class="stk reveal"><div class="n">AI build engine</div><p>I specify in plain English; it writes and edits the code, and I review every line before it ships.</p></div>
-        <div class="stk reveal"><div class="n">PWA</div><p>Progressive web apps, so the tools install and run like native apps on iPhone, iPad and Android.</p></div>
       </div>
     </div>
   </section>

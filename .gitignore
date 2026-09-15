@@ -1,2 +1,7 @@
 .vercel
 .env*
+
+# Private working notes - never in the public repo
+notes/
+CLAUDE.md
+.claude/
