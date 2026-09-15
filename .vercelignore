@@ -1,0 +1,10 @@
+# Files that must never be served from www.vinitjhala.com
+CLAUDE.md
+README.md
+deploy.ps1
+.gitignore
+.gitattributes
+.vercelignore
+.claude/
+.vercel/
+.env*
